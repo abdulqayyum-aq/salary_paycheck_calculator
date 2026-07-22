@@ -1,0 +1,220 @@
+<div style="padding: 20px 0; max-width: 880px; margin: 0 auto;">
+<h1 style="color: #fff; text-align: center; font-size: 28px; margin: 0 0 8px;">💰 Salary & Paycheck Calculator</h1>
+<p style="color: #cbd5e1; text-align: center; margin: 0 0 24px; font-size: 15px;">Estimate your take-home pay after federal tax and FICA</p>
+
+<div style="background: #fff; border-radius: 12px; padding: 24px; margin: 0 0 20px; box-shadow: 0 20px 40px rgba(0,0,0,.25);">
+  <h2 style="margin: 0 0 16px; font-size: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">Your Pay Details</h2>
+  
+  <div style="display: flex; gap: 10px; margin-bottom: 18px;">
+    <button id="btnHourly" style="flex:1; padding: 10px; border: 2px solid #e2e8f0; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer;" class="active">⏱ Hourly</button>
+    <button id="btnSalary" style="flex:1; padding: 10px; border: 2px solid #e2e8f0; border-radius: 8px; background: #fff; color: #000; font-weight: 600; cursor: pointer;">💼 Salary</button>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+    <div id="hourlyRateField">
+      <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Hourly Rate</label>
+      <div style="position: relative;"><span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #64748b; font-weight: 600;">$</span><input type="number" id="hourlyRate" value="25" min="0" step="1" style="width: 100%; padding: 8px 8px 8px 26px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 14px;"></div>
+    </div>
+    <div id="hoursField">
+      <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Hours/Week</label>
+      <input type="number" id="hoursPerWeek" value="40" min="0" step="1" style="width: 100%; padding: 8px 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 14px;">
+    </div>
+    <div id="salaryField" style="display: none;">
+      <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Monthly Salary</label>
+      <div style="position: relative;"><span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #64748b; font-weight: 600;">$</span><input type="number" id="annualSalary" value="3000" min="0" step="100" style="width: 100%; padding: 8px 8px 8px 26px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 14px;"></div>
+    </div>
+    <div>
+      <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Pay Frequency</label>
+      <select id="payFrequency" style="width: 100%; padding: 8px 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 14px;">
+        <option value="52">Weekly</option>
+        <option value="26" selected>Bi-weekly</option>
+        <option value="24">Semi-monthly</option>
+        <option value="12">Monthly</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 12px; align-items: center;">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 8px; padding: 12px; text-align: center;">
+      <div id="netResultMini" style="font-size: 20px; font-weight: 800; color: #16a34a; line-height: 1;">$0.00</div>
+      <div style="font-size: 12px; color: #64748b; margin-top: 2px;">Net per paycheck</div>
+    </div>
+    <button id="resetBtn" style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; background: #f1f5f9; color: #1e293b; font-weight: 600; cursor: pointer;">↺ Reset</button>
+  </div>
+</div>
+
+<div style="background: #fff; border-radius: 12px; padding: 24px; margin: 0 0 20px; box-shadow: 0 20px 40px rgba(0,0,0,.25);">
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px;">Gross Pay (per period)</td><td id="rowGross" style="text-align: right; font-weight: 600; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px;">$0.00</td></tr>
+    <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px;">Federal Income Tax</td><td id="rowFedTax" style="text-align: right; font-weight: 600; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #dc2626;">-$0.00</td></tr>
+    <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px;">Social Security (6.2%)</td><td id="rowSS" style="text-align: right; font-weight: 600; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #dc2626;">-$0.00</td></tr>
+    <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px;">Medicare (1.45%)</td><td id="rowMedicare" style="text-align: right; font-weight: 600; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #dc2626;">-$0.00</td></tr>
+    <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px;">401(k)</td><td id="row401k" style="text-align: right; font-weight: 600; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #dc2626;">-$0.00</td></tr>
+    <tr><td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px;">Health Insurance</td><td id="rowHealth" style="text-align: right; font-weight: 600; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #dc2626;">-$0.00</td></tr>
+    <tr style="border-top: 2px solid #1e293b;"><td style="padding: 12px 0 0; font-size: 14px; font-weight: 800;">Net Take-Home Pay</td><td id="rowNet" style="text-align: right; font-weight: 800; padding: 12px 0 0; font-size: 14px;">$0.00</td></tr>
+  </table>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 16px;">
+    <div style="background: #f1f5f9; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-size: 12px; color: #64748b;">Gross Annual</div>
+      <div id="annGross" style="font-size: 16px; font-weight: 700; margin-top: 4px;">$0.00</div>
+    </div>
+    <div style="background: #f1f5f9; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-size: 12px; color: #64748b;">Annual Taxes</div>
+      <div id="annTax" style="font-size: 16px; font-weight: 700; margin-top: 4px;">-$0.00</div>
+    </div>
+    <div style="background: #f1f5f9; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-size: 12px; color: #64748b;">Annual Take-Home</div>
+      <div id="annNet" style="font-size: 16px; font-weight: 700; margin-top: 4px;">$0.00</div>
+    </div>
+  </div>
+</div>
+
+<div style="background: #fff; border-radius: 12px; padding: 24px; margin: 0 0 20px; box-shadow: 0 20px 40px rgba(0,0,0,.25);">
+  <h2 style="margin: 0 0 16px; font-size: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">Federal Tax Information</h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+    <div>
+      <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Filing Status</label>
+      <select id="filingStatus" style="width: 100%; padding: 8px 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 14px;">
+        <option value="single">Single</option>
+        <option value="mfj">Married Filing Jointly</option>
+        <option value="hoh">Head of Household</option>
+      </select>
+    </div>
+    <div>
+      <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Federal Allowances</label>
+      <input type="number" id="allowances" value="0" min="0" step="1" style="width: 100%; padding: 8px 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 14px;">
+    </div>
+    <div>
+      <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Extra Withholding</label>
+      <div style="position: relative;"><span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #64748b; font-weight: 600;">$</span><input type="number" id="extraWithholding" value="0" min="0" step="1" style="width: 100%; padding: 8px 8px 8px 26px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 14px;"></div>
+    </div>
+  </div>
+</div>
+
+<div style="background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,.25);">
+  <h2 style="margin: 0 0 16px; font-size: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">Pre-Tax Deductions</h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div>
+      <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">401(k) (%)</label>
+      <input type="number" id="k401" value="0" min="0" max="100" step="1" style="width: 100%; padding: 8px 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 14px;">
+    </div>
+    <div>
+      <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Health Insurance</label>
+      <div style="position: relative;"><span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #64748b; font-weight: 600;">$</span><input type="number" id="healthInsurance" value="0" min="0" step="1" style="width: 100%; padding: 8px 8px 8px 26px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 14px;"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  const B={single:[[0,.1],[11600,.12],[47150,.22],[100525,.24],[191950,.32],[243725,.35],[609350,.37]],mfj:[[0,.1],[23200,.12],[94300,.22],[201050,.24],[383900,.32],[487450,.35],[731200,.37]],hoh:[[0,.1],[16550,.12],[63100,.22],[100500,.24],[191950,.32],[243700,.35],[609350,.37]]};
+  const SD={single:14600,mfj:29200,hoh:21900};
+  const AV=4300,SS_R=.062,SS_B=168600,M_R=.0145;
+  
+  function calcTax(ti,s){
+    if(ti<=0)return 0;
+    let t=0;
+    for(let i=0;i<B[s].length;i++){
+      const[l,r]=B[s][i];
+      const u=(i+1<B[s].length)?B[s][i+1][0]:Infinity;
+      if(ti>l){t+=(Math.min(ti,u)-l)*r;}else break;
+    }
+    return t;
+  }
+  
+  const $=id=>document.getElementById(id);
+  let payType='hourly';
+  
+  $('btnHourly').addEventListener('click',()=>{
+    payType='hourly';
+    $('btnHourly').style.background='#2563eb';
+    $('btnHourly').style.color='#fff';
+    $('btnSalary').style.background='#fff';
+    $('btnSalary').style.color='#000';
+    $('hourlyRateField').style.display='block';
+    $('hoursField').style.display='block';
+    $('salaryField').style.display='none';
+    calculate();
+  });
+  
+  $('btnSalary').addEventListener('click',()=>{
+    payType='salary';
+    $('btnSalary').style.background='#2563eb';
+    $('btnSalary').style.color='#fff';
+    $('btnHourly').style.background='#fff';
+    $('btnHourly').style.color='#000';
+    $('salaryField').style.display='block';
+    $('hourlyRateField').style.display='none';
+    $('hoursField').style.display='none';
+    calculate();
+  });
+  
+  function fmt(n){
+    return (n<0?'-':'')+' $'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  
+  function calculate(){
+    const f=parseInt($('payFrequency').value,10),s=$('filingStatus').value,a=parseFloat($('allowances').value)||0,ew=parseFloat($('extraWithholding').value)||0,k401p=(parseFloat($('k401').value)||0)/100,hp=parseFloat($('healthInsurance').value)||0;
+    let ag;
+    if(payType==='hourly'){
+      const r=parseFloat($('hourlyRate').value)||0;
+      const h=parseFloat($('hoursPerWeek').value)||0;
+      ag=r*h*52;
+    }else{
+      ag=(parseFloat($('annualSalary').value)||0)*12;
+    }
+    
+    const gpp=ag/f;
+    const k401pp=gpp*k401p;
+    const a401k=k401pp*f;
+    const ah=hp*f;
+    const aew=ew*f;
+    const atbd=Math.max(0,ag-a401k-ah);
+    const tad=a*AV;
+    const ati=Math.max(0,atbd-SD[s]-tad);
+    const aft=calcTax(ati,s);
+    const ftpp=aft/f;
+    const fwba=Math.max(0,ag-a401k-ah);
+    const sswa=Math.min(fwba,SS_B);
+    const ass=sswa*SS_R;
+    const am=fwba*M_R;
+    const sspp=ass/f;
+    const mpp=am/f;
+    const npp=gpp-ftpp-sspp-mpp-k401pp-hp-ew;
+    const att=aft+ass+am+aew;
+    const an=ag-att-a401k-ah;
+    
+    $('netResultMini').textContent=fmt(npp);
+    $('rowGross').textContent=fmt(gpp);
+    $('rowFedTax').textContent='-'+fmt(ftpp);
+    $('rowSS').textContent='-'+fmt(sspp);
+    $('rowMedicare').textContent='-'+fmt(mpp);
+    $('row401k').textContent='-'+fmt(k401pp);
+    $('rowHealth').textContent='-'+fmt(hp);
+    $('rowNet').textContent=fmt(npp);
+    $('annGross').textContent=fmt(ag);
+    $('annTax').textContent='-'+fmt(att);
+    $('annNet').textContent=fmt(an);
+  }
+  
+  ['hourlyRate','hoursPerWeek','annualSalary','allowances','extraWithholding','k401','healthInsurance'].forEach(i=>$(i).addEventListener('input',calculate));
+  ['payFrequency','filingStatus'].forEach(i=>$(i).addEventListener('change',calculate));
+  
+  $('resetBtn').addEventListener('click',()=>{
+    $('hourlyRate').value=25;
+    $('hoursPerWeek').value=40;
+    $('annualSalary').value=3000;
+    $('payFrequency').value='26';
+    $('filingStatus').value='single';
+    $('allowances').value=0;
+    $('extraWithholding').value=0;
+    $('k401').value=0;
+    $('healthInsurance').value=0;
+    $('btnHourly').click();
+  });
+  
+  calculate();
+})();
+</script>
